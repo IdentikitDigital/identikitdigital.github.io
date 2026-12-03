@@ -1,0 +1,23 @@
+TARJETA DIGITAL - ARIANA P. QUISPE ROMERO
+
+Carpeta destino en el repositorio:
+apqr/
+
+Archivos incluidos:
+- index.html: página y etiquetas Open Graph para vista previa al compartir.
+- datos.json: información de Ariana.
+- foto.jpg: fotografía principal de la tarjeta.
+- foto-preview.jpg: imagen 1200 x 630 para la vista previa de WhatsApp.
+- logo.png: logotipo de Eficacia.
+
+IMPORTANTE:
+1. Sube la carpeta apqr al nivel raíz del repositorio identikitdigital.github.io.
+2. No subas ni reemplaces la carpeta assets: la tarjeta utiliza los recursos compartidos existentes.
+3. La página espera encontrar:
+   ../assets/css/estilos.css
+   ../assets/js/tarjeta.js
+4. La dirección final prevista es:
+   https://identikitdigital.github.io/apqr/
+5. El archivo VCF se genera desde el botón Guardar contacto mediante el JavaScript compartido; no es necesario subir un contacto.vcf estático.
+
+Antes de compartir el enlace públicamente, verifica que los recursos compartidos estén disponibles y que GitHub Pages haya publicado la carpeta.

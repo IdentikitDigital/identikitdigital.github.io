@@ -1,0 +1,31 @@
+{
+  "codigo": "apqr",
+  "tipo": "profesional",
+  "tema": "ejecutivo",
+  "marca": "IdentikitDigital",
+  "nombre": "Ariana P. Quispe Romero",
+  "cargo": "Administración y Marketing",
+  "descripcion": "Impulsando resultados comerciales con estrategia, cercanía y visión",
+  "ubicacion": "",
+  "sitio_web": "https://eficacia.com.pe/",
+  "foto": "foto.jpg",
+  "logo": "logo.png",
+  "lema": "Identidad · Conexión · Confianza",
+  "contacto": {
+    "whatsapp": "+51 959 542 851",
+    "telefono": "",
+    "correo": ""
+  },
+  "redes": [
+    {
+      "nombre": "LinkedIn",
+      "icono": "in",
+      "url": "https://www.linkedin.com/in/ariana-quispe-romero-b67a74302/"
+    }
+  ],
+  "servicios": [],
+  "seo": {
+    "titulo": "Ariana P. Quispe Romero | Tarjeta digital",
+    "descripcion": "Administración y Marketing. Impulsando resultados comerciales con estrategia, cercanía y visión."
+  }
+}
