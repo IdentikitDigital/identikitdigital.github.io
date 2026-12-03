@@ -1,0 +1,45 @@
+{
+  "codigo": "001",
+  "tipo": "profesional",
+  "tema": "ejecutivo",
+  "marca": "Identidad Digital",
+  "nombre": "Nombre de demostración",
+  "cargo": "Profesional · Consultor",
+  "descripcion": "Tarjeta de demostración. Sustituye estos datos por información autorizada.",
+  "ubicacion": "Lima, Perú",
+  "foto": "foto-demo.jpg",
+  "logo": "",
+  "lema": "Identidad · Conexión · Confianza",
+  "contacto": {
+    "whatsapp": "",
+    "telefono": "",
+    "correo": ""
+  },
+  "redes": [
+    {
+      "nombre": "LinkedIn",
+      "icono": "in",
+      "url": "https://www.linkedin.com/"
+    },
+    {
+      "nombre": "Instagram",
+      "icono": "ig",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "nombre": "Facebook",
+      "icono": "f",
+      "url": "https://www.facebook.com/"
+    }
+  ],
+  "servicios": [
+    {
+      "nombre": "Servicio o especialidad",
+      "descripcion": "Descripción breve del servicio."
+    }
+  ],
+  "seo": {
+    "titulo": "Nombre de demostración | Tarjeta digital",
+    "descripcion": "Tarjeta digital profesional."
+  }
+}

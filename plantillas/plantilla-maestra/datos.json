@@ -1,0 +1,33 @@
+
+{
+  "codigo": "CODIGO",
+  "tipo": "profesional",
+  "tema": "ejecutivo",
+  "marca": "IdentikitDigital",
+
+  "nombre": "",
+  "cargo": "",
+  "descripcion": "",
+  "ubicacion": "",
+  "sitio_web": "",
+
+  "foto": "foto.svg",
+  "logo": "",
+
+  "lema": "Identidad · Conexión · Confianza",
+
+  "contacto": {
+    "whatsapp": "",
+    "telefono": "",
+    "correo": ""
+  },
+
+  "redes": [],
+
+  "servicios": [],
+
+  "seo": {
+    "titulo": "",
+    "descripcion": ""
+  }
+}

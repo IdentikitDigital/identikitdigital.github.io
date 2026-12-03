@@ -1,0 +1,50 @@
+
+{
+  "codigo": "acps",
+  "tipo": "profesional",
+  "tema": "ejecutivo",
+  "marca": "IdentikitDigital",
+  "nombre": "Ana Cecilia Pizarro Silva",
+  "cargo": "Comunicación Estratégica",
+  "descripcion": "Imagen Institucional | Sostenibilidad y Desarrollo Social.",
+  "ubicacion": "Lima, Perú",
+  "sitio_web": "https://rpp.pe/",
+  "foto": "foto.svg",
+  "logo": "",
+  "lema": "Identidad · Conexión · Confianza",
+  "contacto": {
+    "whatsapp": "+51 993 499 300",
+    "telefono": "",
+    "correo": ""
+  },
+  "redes": [
+    {
+      "nombre": "LinkedIn",
+      "icono": "in",
+      "url": "https://www.linkedin.com/in/anacpizarro/"
+    },
+    {
+      "nombre": "Instagram",
+      "icono": "ig",
+      "url": "https://www.instagram.com/anacpiz/"
+    }
+  ],
+  "servicios": [
+    {
+      "nombre": "Comunicación Estratégica",
+      "descripcion": ""
+    },
+    {
+      "nombre": "Imagen Institucional",
+      "descripcion": ""
+    },
+    {
+      "nombre": "Sostenibilidad y Desarrollo Social",
+      "descripcion": ""
+    }
+  ],
+  "seo": {
+    "titulo": "Ana Cecilia Pizarro Silva | Tarjeta digital",
+    "descripcion": ""
+  }
+}

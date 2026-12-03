@@ -1,0 +1,7 @@
+IdentikitDigital · Sitio de tarjetas
+
+Este repositorio publica GitHub Pages desde la raíz de main.
+Las tarjetas viven en carpetas de primer nivel, por ejemplo:
+https://identikitdigital.github.io/acps/
+
+Los recursos compartidos están en assets/. Para crear una tarjeta, copia plantillas/plantilla-maestra/ a una carpeta de primer nivel con el código autorizado del cliente.

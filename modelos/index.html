@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de modelos de tarjetas digitales de IdentikitDigital.">
+  <meta name="theme-color" content="#101820">
+  <title>Catálogo de modelos | IdentikitDigital</title>
+  <style>
+    :root{--ink:#172033;--muted:#64748b;--line:#e4e9ef;--teal:#0f8b83}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f6f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    .wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line)}
+    .top{padding:20px 0;font-size:21px;font-weight:800;letter-spacing:-.5px}
+    .top span{color:#0f9b91}
+    .hero{padding:38px 0 22px}
+    .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:800}
+    h1{font-size:clamp(30px,4vw,43px);line-height:1.08;letter-spacing:-1.3px;margin:10px 0}
+    .intro{max-width:720px;color:#5d6878;line-height:1.65;margin:0}
+    .layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start;padding:18px 0 48px}
+    .choices{display:grid;gap:11px}
+    .choice{display:flex;align-items:center;gap:13px;width:100%;padding:15px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:15px;cursor:pointer;color:inherit;transition:.18s}
+    .choice:hover{transform:translateY(-1px);box-shadow:0 8px 20px #1720330d}
+    .choice[aria-pressed="true"]{border:2px solid var(--teal);padding:14px;box-shadow:0 8px 22px #17203312}
+    .swatches{display:flex;width:53px;height:43px;border-radius:9px;overflow:hidden;flex:none}
+    .swatches i{flex:1}
+    .choice strong{display:block;font-size:14px}
+    .choice small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:4px}
+    .hint{font-size:11px;line-height:1.6;color:var(--muted);margin:5px 2px}
+    .preview{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;min-width:0}
+    .preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 3px 12px;font-size:13px}
+    .preview-head span{font-size:10px;color:#8993a2;letter-spacing:1px}
+    .frame-wrap{background:#e9edf2;border-radius:13px;padding:8px;overflow:hidden}
+    iframe{display:block;width:100%;height:900px;border:0;border-radius:10px;background:transparent}
+    .preview-foot{font-size:11px;line-height:1.5;color:var(--muted);margin:11px 3px 2px}
+    footer{border-top:1px solid var(--line);padding:19px 0;color:var(--muted);font-size:11px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.hint{grid-column:1/-1}iframe{height:850px}}
+    @media(max-width:520px){.wrap{width:calc(100% - 22px)}.choices{grid-template-columns:1fr}.hero{padding-top:29px}.preview{padding:9px}.preview-head{font-size:12px}iframe{height:850px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap top">Identikit<span>Digital</span></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Catálogo de modelos</div>
+    <h1>Una identidad digital.<br>Una presentación memorable.</h1>
+    <p class="intro">Explora los cuatro modelos de IdentikitDigital. Esta vista utiliza la tarjeta de demostración real y conserva sus fotografías, datos, canales de contacto, isotipos, servicios y opción para guardar el contacto.</p>
+  </section>
+
+  <section class="layout">
+    <div class="choices" aria-label="Seleccionar diseño">
+      <button class="choice" data-theme="ejecutivo" aria-pressed="true">
+        <span class="swatches"><i style="background:#101820"></i><i style="background:#C49A5A"></i><i style="background:#fff"></i></span>
+        <span><strong>01 · Ejecutivo</strong><small>Azul noche, blanco y dorado. Elegancia profesional.</small></span>
+      </button>
+      <button class="choice" data-theme="corporativo" aria-pressed="false">
+        <span class="swatches"><i style="background:#073B3B"></i><i style="background:#71D3C8"></i><i style="background:#fff"></i></span>
+        <span><strong>02 · Corporativo Turquesa</strong><small>Turquesa profundo, blanco y acentos claros.</small></span>
+      </button>
+      <button class="choice" data-theme="creativo" aria-pressed="false">
+        <span class="swatches"><i style="background:#241C36"></i><i style="background:#FF927F"></i><i style="background:#fff"></i></span>
+        <span><strong>03 · Creativo</strong><small>Ciruela, coral y blanco. Personalidad contemporánea.</small></span>
+      </button>
+      <button class="choice" data-theme="comercial" aria-pressed="false">
+        <span class="swatches"><i style="background:#102D26"></i><i style="background:#D7A85D"></i><i style="background:#fff"></i></span>
+        <span><strong>04 · Comercial</strong><small>Verde profundo y dorado cálido. Cercanía y confianza.</small></span>
+      </button>
+      <p class="hint">Los diseños comparten el mismo motor y las mismas funcionalidades. Solo cambia la identidad visual.</p>
+    </div>
+
+    <div class="preview">
+      <div class="preview-head"><strong id="previewTitle">Vista real · Modelo Ejecutivo</strong><span>TARJETA FUNCIONAL</span></div>
+      <div class="frame-wrap">
+        <iframe id="cardPreview"
+          src="../cliente-001/?tema=ejecutivo"
+          title="Vista previa funcional de la tarjeta cliente-001"
+          loading="eager"></iframe>
+      </div>
+      <p class="preview-foot">La demostración se carga desde cliente-001 y utiliza assets/css/estilos.css y assets/js/tarjeta.js. Los datos visibles son los que actualmente contiene su archivo datos.json.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© IdentikitDigital · Catálogo de modelos</div></footer>
+<script>
+  const names = {
+    ejecutivo: "Ejecutivo",
+    corporativo: "Corporativo Turquesa",
+    creativo: "Creativo",
+    comercial: "Comercial"
+  };
+  const frame = document.getElementById("cardPreview");
+  const title = document.getElementById("previewTitle");
+
+  document.querySelectorAll(".choice").forEach(button => {
+    button.addEventListener("click", () => {
+      const theme = button.dataset.theme;
+      frame.src = "../cliente-001/?tema=" + encodeURIComponent(theme);
+      title.textContent = "Vista real · Modelo " + names[theme];
+      document.querySelectorAll(".choice").forEach(item => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+    });
+  });
+</script>
+</body>
+</html>
