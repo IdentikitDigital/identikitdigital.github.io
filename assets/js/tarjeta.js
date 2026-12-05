@@ -304,12 +304,15 @@
       <main class="card-shell">
 
         ${logoUrl
-          ? `
-            <img class="brand-logo"
-                 src="${esc(logoUrl)}"
-                 alt="Logotipo">
-          `
-          : ""}
+  ? `
+      <div class="brand-logo-container">
+        <div class="brand-logo-line"></div>
+        <img class="brand-logo"
+             src="${esc(logoUrl)}"
+             alt="Logotipo">
+      </div>
+    `
+  : ""}
 
         <img class="profile-photo"
              src="${esc(photoUrl)}"
