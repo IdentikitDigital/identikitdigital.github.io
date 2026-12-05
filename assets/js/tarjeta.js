@@ -81,8 +81,9 @@
   // ==========================================
 
   try {
-    const response = await fetch("datos.json");
-
+  const response = await fetch("datos.json?v=" + Date.now(), {
+  cache: "no-store"
+});
     if (!response.ok) {
       throw new Error("No se pudo cargar datos.json");
     }
