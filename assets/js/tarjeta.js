@@ -81,8 +81,9 @@
   // ==========================================
 
   try {
-    const response = await fetch("datos.json");
-
+  const response = await fetch("datos.json?v=" + Date.now(), {
+  cache: "no-store"
+});
     if (!response.ok) {
       throw new Error("No se pudo cargar datos.json");
     }
@@ -303,12 +304,15 @@
       <main class="card-shell">
 
         ${logoUrl
-          ? `
-            <img class="brand-logo"
-                 src="${esc(logoUrl)}"
-                 alt="Logotipo">
-          `
-          : ""}
+  ? `
+      <div class="brand-logo-container">
+        <div class="brand-logo-line"></div>
+        <img class="brand-logo"
+             src="${esc(logoUrl)}"
+             alt="Logotipo">
+      </div>
+    `
+  : ""}
 
         <img class="profile-photo"
              src="${esc(photoUrl)}"
