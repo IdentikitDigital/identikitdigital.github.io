@@ -1,4 +1,5 @@
-name: Sincronizar metadatos de tarjetas
+
+name: Actualizar tarjetas digitales
 
 on:
   push:
@@ -10,7 +11,7 @@ permissions:
   contents: write
 
 jobs:
-  sincronizar:
+  actualizar-tarjetas:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,114 +20,30 @@ jobs:
         with:
           ref: main
 
-      - name: Actualizar metadatos desde datos.json
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar biblioteca para imágenes
         run: |
-          python - <<'PY'
-          import json
-          import re
-          import html
-          from pathlib import Path
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
 
-          BASE_URL = "https://identikitdigital.github.io"
+      - name: Generar imágenes y actualizar metadatos
+        run: |
+          python scripts/generar_vistas_previas.py
 
-          def actualizar_meta(documento, atributo, valor, contenido):
-              patron = rf'<meta\s+{atributo}=["\']{re.escape(valor)}["\'][^>]*>'
-              etiqueta = f'<meta {atributo}="{valor}" content="{html.escape(contenido, quote=True)}">'
-              actualizado, cantidad = re.subn(
-                  patron, etiqueta, documento, count=1, flags=re.IGNORECASE
-              )
-
-              if cantidad:
-                  return actualizado
-
-              return documento.replace("</head>", f"  {etiqueta}\n</head>", 1)
-
-          archivos = list(Path(".").glob("*/datos.json"))
-          modificados = []
-
-          for archivo_json in archivos:
-              carpeta = archivo_json.parent
-              archivo_html = carpeta / "index.html"
-
-              if not archivo_html.exists():
-                  continue
-
-              datos = json.loads(archivo_json.read_text(encoding="utf-8"))
-
-              nombre = str(datos.get("nombre", "")).strip()
-              cargo = str(datos.get("cargo", "")).strip()
-              descripcion = str(datos.get("descripcion", "")).strip()
-
-              titulo = f"{nombre} | Tarjeta digital" if nombre else "Tarjeta digital"
-
-              partes = [parte for parte in [cargo, descripcion] if parte]
-              descripcion_seo = ". ".join(partes) or nombre
-
-              ruta_preview = carpeta / "foto-preview.jpg"
-              ruta_foto = carpeta / str(datos.get("foto", "foto.jpg"))
-
-              if ruta_preview.exists():
-                  imagen = ruta_preview
-              elif ruta_foto.exists():
-                  imagen = ruta_foto
-              else:
-                  imagen = None
-
-              url = f"{BASE_URL}/{carpeta.as_posix()}/"
-              url_imagen = f"{BASE_URL}/{imagen.as_posix()}" if imagen else ""
-
-              documento = archivo_html.read_text(encoding="utf-8")
-
-              documento = re.sub(
-                  r"<title>.*?</title>",
-                  f"<title>{html.escape(titulo)}</title>",
-                  documento,
-                  count=1,
-                  flags=re.IGNORECASE | re.DOTALL
-              )
-
-              documento = actualizar_meta(documento, "name", "description", descripcion_seo)
-
-              metadatos = {
-                  "property": {
-                      "og:type": "profile",
-                      "og:site_name": "IdentikitDigital",
-                      "og:title": nombre or titulo,
-                      "og:description": descripcion_seo,
-                      "og:url": url,
-                      "og:image": url_imagen,
-                      "og:image:secure_url": url_imagen,
-                      "og:image:type": "image/jpeg" if imagen and imagen.suffix.lower() in [".jpg", ".jpeg"] else "image/png",
-                      "og:image:alt": nombre
-                  },
-                  "name": {
-                      "twitter:card": "summary_large_image",
-                      "twitter:title": nombre or titulo,
-                      "twitter:description": descripcion_seo,
-                      "twitter:image": url_imagen
-                  }
-              }
-
-              for atributo, etiquetas in metadatos.items():
-                  for clave, valor in etiquetas.items():
-                      if valor:
-                          documento = actualizar_meta(documento, atributo, clave, valor)
-
-              archivo_html.write_text(documento, encoding="utf-8")
-              modificados.append(str(archivo_html))
-              print(f"Actualizado: {archivo_html}")
-
-          print(f"Total de tarjetas actualizadas: {len(modificados)}")
-          PY
-
-      - name: Publicar cambios de metadatos
+      - name: Publicar tarjetas actualizadas
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add */index.html
+
+          git add -A
+
           if git diff --cached --quiet; then
-            echo "No hay metadatos nuevos que publicar."
+            echo "No hay cambios que publicar."
           else
-            git commit -m "Sincronizar metadatos desde datos.json"
+            git commit -m "Actualizar tarjetas y vistas previas"
             git push
           fi
