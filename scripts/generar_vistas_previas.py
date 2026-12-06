@@ -151,6 +151,11 @@ def build_image(folder, data):
 
     photo_path = folder / data.get("foto", "foto.jpg")
 
+    # Algunas tarjetas antiguas ya utilizan foto-preview.jpg como fotografía.
+    # En ese caso no debemos sobrescribir el archivo consigo mismo.
+    if photo_path.resolve() == (folder / "foto-preview.jpg").resolve():
+        return True
+
     if not photo_path.exists():
         print(f"Falta fotografía: {photo_path}")
         return False
@@ -331,25 +336,51 @@ def process(folder):
 
     page = f"{SITE}/{rel}/"
 
-    # IMPORTANTE:
-    # WhatsApp utilizará la fotografía original.
-    # Los datos aparecerán como texto en la vista previa.
-    # NO utilizar foto-preview.jpg como og:image.
+    # IMAGEN SOCIAL:
+    # Para tarjetas nuevas generamos una imagen cuadrada de 1200 x 1200.
+    # Las tarjetas antiguas que ya usan foto-preview.jpg conservan esa imagen.
 
     photo_file = data.get("foto", "foto.jpg")
     photo_path = folder / photo_file
 
     if not photo_path.exists():
-
         print(f"No existe la fotografía: {photo_path}")
         return
 
-    image = f"{SITE}/{rel}/{photo_file}"
+    social_file = data.get("imagen_social")
 
-    # DIMENSIONES Y FORMATO REALES
+    if not social_file and Path(photo_file).name.lower() == "foto-preview.jpg":
+        social_file = photo_file
 
-    with Image.open(photo_path) as social_image:
+    if not social_file:
+        social_file = "foto-social.jpg"
+        social_path = folder / social_file
 
+        with Image.open(photo_path) as source:
+            square = ImageOps.fit(
+                source.convert("RGB"),
+                (1200, 1200),
+                method=Image.Resampling.LANCZOS,
+                centering=(0.5, 0.5)
+            )
+            square.save(
+                social_path,
+                "JPEG",
+                quality=92,
+                optimize=True
+            )
+
+    social_path = folder / social_file
+
+    if not social_path.exists():
+        print(f"No existe la imagen social: {social_path}")
+        return
+
+    image = f"{SITE}/{rel}/{social_file}"
+
+    # DIMENSIONES Y FORMATO REALES DE LA IMAGEN SOCIAL
+
+    with Image.open(social_path) as social_image:
         image_width, image_height = social_image.size
         image_format = social_image.format.lower()
 
@@ -386,7 +417,7 @@ def process(folder):
 
     tags = {
 
-        "og:type": ("property", "profile"),
+        "og:type": ("property", "website"),
 
         "og:site_name": (
             "property",
