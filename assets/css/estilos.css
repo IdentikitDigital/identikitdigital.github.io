@@ -105,7 +105,7 @@ body {
 
 /* =====================================================
    LOGOTIPO
-   Línea horizontal blanca detrás del logotipo.
+   Línea blanca centrada detrás del logotipo.
    Solo aparece si existe logo en datos.json.
    ===================================================== */
 
@@ -123,11 +123,12 @@ body {
   position: absolute;
   z-index: 0;
   top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: rgba(255,255,255,.85);
-  transform: translateY(-50%);
+  left: 50%;
+  width: 90px;
+  height: 3px;
+  background: rgba(255,255,255,.55);
+  border-radius: 5px;
+  transform: translate(-50%, -50%);
 }
 
 .brand-logo {
@@ -204,7 +205,7 @@ body {
 }
 
 /* =====================================================
-   UBICACIÓN Y LÍNEA DECORATIVA
+   UBICACIÓN Y LÍNEA DECORATIVA INFERIOR
    ===================================================== */
 
 .profile-location {
