@@ -108,6 +108,20 @@ def meta(doc, attr, key, value):
     )
 
 
+def remove_meta(doc, attr, key):
+
+    pat = re.compile(
+        r'<meta\b(?=[^>]*\b'
+        + re.escape(attr)
+        + r'\s*=\s*["\']'
+        + re.escape(key)
+        + r'["\'])[^>]*>\s*',
+        re.I
+    )
+
+    return pat.sub("", doc)
+
+
 def title_tag(doc, value):
 
     tag = f"<title>{html.escape(value)}</title>"
@@ -289,12 +303,12 @@ def process(folder):
         print(f"Error leyendo {folder / 'datos.json'}: {e}")
         return
 
-    # Generar imagen de diseño
+    # GENERAR IMAGEN COMPUESTA PARA OTROS USOS
 
     if not build_image(folder, data):
         return
 
-    # DATOS SEO
+    # DATOS PROFESIONALES
 
     title = (
         data.get("seo", {}).get("titulo")
@@ -318,30 +332,30 @@ def process(folder):
     page = f"{SITE}/{rel}/"
 
     # IMPORTANTE:
-    # WhatsApp utilizará la fotografía original,
-    # no la imagen de diseño foto-preview.jpg.
+    # WhatsApp utilizará la fotografía original.
+    # Los datos aparecerán como texto en la vista previa.
+    # NO utilizar foto-preview.jpg como og:image.
 
     photo_file = data.get("foto", "foto.jpg")
-
     photo_path = folder / photo_file
 
     if not photo_path.exists():
 
-        print(f"No existe la fotografía original: {photo_path}")
+        print(f"No existe la fotografía: {photo_path}")
         return
 
     image = f"{SITE}/{rel}/{photo_file}"
 
-    # Obtener dimensiones y formato reales de la fotografía
+    # DIMENSIONES Y FORMATO REALES
 
     with Image.open(photo_path) as social_image:
 
         image_width, image_height = social_image.size
-
         image_format = social_image.format.lower()
 
     image_type = {
         "jpeg": "image/jpeg",
+        "jpg": "image/jpeg",
         "png": "image/png",
         "webp": "image/webp"
     }.get(image_format, "image/jpeg")
@@ -352,16 +366,14 @@ def process(folder):
 
     if not idx.exists():
 
-        print(
-            f"Imagen generada para {rel}; "
-            "no existe index.html para metadatos."
-        )
-
+        print(f"No existe index.html en {folder}")
         return
 
     doc = idx.read_text(encoding="utf-8")
 
     doc = title_tag(doc, title)
+
+    # ACTUALIZAR DESCRIPCIÓN GENERAL
 
     doc = meta(
         doc,
@@ -410,7 +422,7 @@ def process(folder):
 
         "twitter:card": (
             "name",
-            "summary_large_image"
+            "summary"
         ),
 
         "twitter:title": ("name", title),
@@ -429,12 +441,16 @@ def process(folder):
             val
         )
 
+    # GUARDAR CAMBIOS
+
     idx.write_text(
         doc,
         encoding="utf-8"
     )
 
     print(f"Actualizada: {rel}")
+    print(f"Imagen social: {image}")
+    print(f"Dimensiones: {image_width} x {image_height}")
 
 
 # =====================================================
