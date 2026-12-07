@@ -151,6 +151,13 @@ def build_image(folder, data):
 
     photo_path = folder / data.get("foto", "foto.jpg")
 
+    # La plantilla usa foto.svg como marcador provisional.
+    # No intentar abrirlo con Pillow ni generar vistas previas hasta que
+    # se reemplace por una fotografía JPG, PNG o WEBP del cliente.
+    if photo_path.suffix.lower() == ".svg":
+        print(f"Pendiente fotografía definitiva en {folder}; se omite la vista previa.")
+        return True
+
     # Algunas tarjetas antiguas ya utilizan foto-preview.jpg como fotografía.
     # En ese caso no debemos sobrescribir el archivo consigo mismo.
     if photo_path.resolve() == (folder / "foto-preview.jpg").resolve():
@@ -345,6 +352,12 @@ def process(folder):
 
     if not photo_path.exists():
         print(f"No existe la fotografía: {photo_path}")
+        return
+
+    # Si todavía se conserva la imagen SVG provisional de la plantilla,
+    # no generar metadatos sociales hasta que se agregue una foto real.
+    if photo_path.suffix.lower() == ".svg":
+        print(f"Tarjeta {rel}: falta reemplazar foto.svg por una fotografía real.")
         return
 
     social_file = data.get("imagen_social")
