@@ -40,39 +40,43 @@ body {
    ===================================================== */
 
 .tema-ejecutivo {
-  --bg: #101820;
-  --card-bg: #142B4A;
+  /* Azul marino, dorado y blanco */
+  --bg: #0D1B2A;
+  --card-bg: #142E50;
   --card-text: #FFFFFF;
-  --card-muted: #D5DFEA;
-  --accent: #C49A5A;
+  --card-muted: #D9E2EC;
+  --accent: #C5A45B;
   --card-line: rgba(255,255,255,.20);
 }
 
 .tema-corporativo {
-  --bg: #073B3B;
-  --card-bg: #0D5551;
+  /* Verde institucional, blanco y dorado */
+  --bg: #0A2D24;
+  --card-bg: #124936;
   --card-text: #FFFFFF;
-  --card-muted: #D6EFEB;
-  --accent: #71D3C8;
+  --card-muted: #E0ECE6;
+  --accent: #D8B56A;
   --card-line: rgba(255,255,255,.22);
 }
 
 .tema-creativo {
-  --bg: #241C36;
-  --card-bg: #35264A;
+  /* Violeta, turquesa y amarillo */
+  --bg: #302044;
+  --card-bg: #563A83;
   --card-text: #FFFFFF;
-  --card-muted: #E7DDEC;
-  --accent: #FF927F;
-  --card-line: rgba(255,255,255,.22);
+  --card-muted: #F0EAF7;
+  --accent: #16A6A0;
+  --card-line: rgba(255,255,255,.24);
 }
 
 .tema-comercial {
-  --bg: #102D26;
-  --card-bg: #174536;
+  /* Grafito, naranja y blanco */
+  --bg: #20252B;
+  --card-bg: #343A40;
   --card-text: #FFFFFF;
-  --card-muted: #DCEBE3;
-  --accent: #D7A85D;
-  --card-line: rgba(255,255,255,.22);
+  --card-muted: #E3E6E8;
+  --accent: #E87932;
+  --card-line: rgba(255,255,255,.24);
 }
 
 /* =====================================================
