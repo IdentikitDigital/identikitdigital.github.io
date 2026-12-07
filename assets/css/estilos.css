@@ -79,6 +79,16 @@ body {
   --card-line: rgba(255,255,255,.24);
 }
 
+.tema-azul-celeste {
+  /* Azul marino profundo y celeste suave */
+  --bg: #030126;
+  --card-bg: #060147;
+  --card-text: #FFFFFF;
+  --card-muted: #DCEAF5;
+  --accent: #A9DDF2;
+  --card-line: rgba(169,221,242,.35);
+}
+
 /* =====================================================
    FONDO Y CONTENEDOR
    ===================================================== */
