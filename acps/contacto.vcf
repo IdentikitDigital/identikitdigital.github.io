@@ -1,9 +1,0 @@
-BEGIN:VCARD
-VERSION:3.0
-FN:Nombre y apellidos
-N:Apellidos;Nombre;;;
-TITLE:Cargo o profesión
-ORG:Nombre de empresa
-TEL;TYPE=CELL:
-EMAIL:
-END:VCARD
