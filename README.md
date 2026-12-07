@@ -5,20 +5,21 @@ Sitio estático publicado con GitHub Pages. Las carpetas de clientes están en l
 ## Direcciones
 
 - Inicio: https://identikitdigital.github.io/
-- Tarjeta ACPS: https://identikitdigital.github.io/acps/
 - Catálogo de modelos: https://identikitdigital.github.io/modelos/
 - Tarjeta de demostración: https://identikitdigital.github.io/cliente-001/
 
-## Publicación
+## Plantilla maestra
 
-Este sitio se publica desde `IdentikitDigital/identikitdigital.github.io`, rama `main`, carpeta raíz `/(root)`.
+La plantilla oficial está en `plantillas/plantilla-maestra/`. Duplica esa carpeta en la raíz con el código único del cliente y completa su `datos.json`.
 
-## Crear una tarjeta
+Los cuatro temas disponibles son `ejecutivo`, `corporativo`, `creativo` y `comercial`. Las paletas están centralizadas en `assets/css/estilos.css`; el cambio de tema se realiza desde `datos.json`.
 
-1. Copia `plantillas/plantilla-maestra/` a una carpeta de primer nivel con el código del cliente, por ejemplo `acps/`.
-2. Actualiza `datos.json` con información autorizada.
-3. Añade la foto o el logotipo autorizado en esa carpeta y actualiza `foto` o `logo`.
-4. Actualiza el título, descripción, canonical y metadatos Open Graph con la URL `https://identikitdigital.github.io/CODIGO/`.
-5. Prueba la tarjeta y sus enlaces antes de publicarla.
+## Publicación automática
 
-Mantén el registro administrativo fuera de este repositorio público. Publica solo datos autorizados.
+Este sitio se publica desde la rama `main`, carpeta raíz. Al publicar cambios, GitHub Actions genera la imagen social cuadrada y sincroniza los metadatos de cada tarjeta a partir de `datos.json`.
+
+## Reglas
+
+- Publicar solo información e imágenes autorizadas.
+- Mantener los datos administrativos fuera de este repositorio público.
+- No editar manualmente los metadatos sociales de cada `index.html`; la automatización los sincroniza.
