@@ -90,12 +90,13 @@
 
     const d = await response.json();
 
-    const themes = [
-      "ejecutivo",
-      "corporativo",
-      "creativo",
-      "comercial"
-    ];
+const themes = [
+  "ejecutivo",
+  "corporativo",
+  "creativo",
+  "comercial",
+  "azul-celeste"
+];
 
     const requestedTheme = new URLSearchParams(location.search).get("tema");
 
