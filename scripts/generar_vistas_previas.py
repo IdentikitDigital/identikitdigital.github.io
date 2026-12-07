@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 import json
@@ -108,20 +107,6 @@ def meta(doc, attr, key, value):
     )
 
 
-def remove_meta(doc, attr, key):
-
-    pat = re.compile(
-        r'<meta\b(?=[^>]*\b'
-        + re.escape(attr)
-        + r'\s*=\s*["\']'
-        + re.escape(key)
-        + r'["\'])[^>]*>\s*',
-        re.I
-    )
-
-    return pat.sub("", doc)
-
-
 def title_tag(doc, value):
 
     tag = f"<title>{html.escape(value)}</title>"
@@ -152,14 +137,11 @@ def build_image(folder, data):
     photo_path = folder / data.get("foto", "foto.jpg")
 
     # La plantilla usa foto.svg como marcador provisional.
-    # No intentar abrirlo con Pillow ni generar vistas previas hasta que
-    # se reemplace por una fotografía JPG, PNG o WEBP del cliente.
     if photo_path.suffix.lower() == ".svg":
         print(f"Pendiente fotografía definitiva en {folder}; se omite la vista previa.")
         return True
 
-    # Algunas tarjetas antiguas ya utilizan foto-preview.jpg como fotografía.
-    # En ese caso no debemos sobrescribir el archivo consigo mismo.
+    # No sobrescribir una vista previa que ya es la imagen de origen.
     if photo_path.resolve() == (folder / "foto-preview.jpg").resolve():
         return True
 
@@ -180,7 +162,6 @@ def build_image(folder, data):
     )
 
     mask = Image.new("L", (500, 500), 0)
-
     ImageDraw.Draw(mask).rounded_rectangle(
         (0, 0, 499, 499),
         radius=28,
@@ -197,36 +178,20 @@ def build_image(folder, data):
     im.paste(portrait, (55, 95), mask)
 
     # LOGOTIPO
-
     logo_file = data.get("logo")
 
     if logo_file and (folder / logo_file).exists():
-
         lg = Image.open(folder / logo_file).convert("RGBA")
+        lg.thumbnail((300, 115), Image.Resampling.LANCZOS)
 
-        lg.thumbnail(
-            (300, 115),
-            Image.Resampling.LANCZOS
-        )
-
-        bg = Image.new(
-            "RGBA",
-            (320, 135),
-            (255, 255, 255, 255)
-        )
-
+        bg = Image.new("RGBA", (320, 135), (255, 255, 255, 255))
         bg.alpha_composite(
             lg,
-            (
-                (320 - lg.width) // 2,
-                (135 - lg.height) // 2
-            )
+            ((320 - lg.width) // 2, (135 - lg.height) // 2)
         )
-
         im.paste(bg.convert("RGB"), (825, 42))
 
     # DATOS PROFESIONALES
-
     cargo = data.get("cargo", "").strip()
     desc = data.get("descripcion", "").strip()
     name = data.get("nombre", "").strip()
@@ -239,46 +204,23 @@ def build_image(folder, data):
     x, y, mw = 690, 230, 455
 
     for line in wrap(d, name, nf, mw)[:2]:
-
-        d.text(
-            (x, y),
-            line,
-            font=nf,
-            fill="white"
-        )
-
+        d.text((x, y), line, font=nf, fill="white")
         y += 62
 
     y += 10
-
     d.rounded_rectangle(
         (x, y, 1150, y + 6),
         radius=3,
         fill="#D8B56A"
     )
-
     y += 28
 
     if cargo:
-
-        d.text(
-            (x, y),
-            cargo,
-            font=rf,
-            fill="#F2F5F3"
-        )
-
+        d.text((x, y), cargo, font=rf, fill="#F2F5F3")
         y += 58
 
     for line in wrap(d, desc, df, mw)[:3]:
-
-        d.text(
-            (x, y),
-            line,
-            font=df,
-            fill="#DCE9E2"
-        )
-
+        d.text((x, y), line, font=df, fill="#DCE9E2")
         y += 39
 
     d.text(
@@ -305,27 +247,24 @@ def build_image(folder, data):
 def process(folder):
 
     try:
-
         data = json.loads(
             (folder / "datos.json").read_text(encoding="utf-8")
         )
-
     except Exception as e:
-
         print(f"Error leyendo {folder / 'datos.json'}: {e}")
         return
-
-    # GENERAR IMAGEN COMPUESTA PARA OTROS USOS
 
     if not build_image(folder, data):
         return
 
-    # DATOS PROFESIONALES
+    # REGLA DE IDENTIDAD:
+    # El título compartido contiene exclusivamente el nombre del cliente.
+    # No añadir "| Tarjeta digital", "| IdentikitDigital" ni otra marca.
+    name = data.get("nombre", "").strip()
 
-    title = (
-        data.get("seo", {}).get("titulo")
-        or f"{data.get('nombre', 'Tarjeta digital')} | Tarjeta digital"
-    )
+    if not name:
+        print(f"Falta el nombre del cliente en {folder / 'datos.json'}")
+        return
 
     parts = [
         data.get("cargo", "").strip(),
@@ -333,19 +272,11 @@ def process(folder):
     ]
 
     desc = ". ".join(p for p in parts if p)
-
     if desc and not desc.endswith("."):
         desc += "."
 
-    # DIRECCIONES
-
     rel = folder.relative_to(ROOT).as_posix()
-
     page = f"{SITE}/{rel}/"
-
-    # IMAGEN SOCIAL:
-    # Para tarjetas nuevas generamos una imagen cuadrada de 1200 x 1200.
-    # Las tarjetas antiguas que ya usan foto-preview.jpg conservan esa imagen.
 
     photo_file = data.get("foto", "foto.jpg")
     photo_path = folder / photo_file
@@ -354,8 +285,6 @@ def process(folder):
         print(f"No existe la fotografía: {photo_path}")
         return
 
-    # Si todavía se conserva la imagen SVG provisional de la plantilla,
-    # no generar metadatos sociales hasta que se agregue una foto real.
     if photo_path.suffix.lower() == ".svg":
         print(f"Tarjeta {rel}: falta reemplazar foto.svg por una fotografía real.")
         return
@@ -391,8 +320,6 @@ def process(folder):
 
     image = f"{SITE}/{rel}/{social_file}"
 
-    # DIMENSIONES Y FORMATO REALES DE LA IMAGEN SOCIAL
-
     with Image.open(social_path) as social_image:
         image_width, image_height = social_image.size
         image_format = social_image.format.lower()
@@ -404,95 +331,49 @@ def process(folder):
         "webp": "image/webp"
     }.get(image_format, "image/jpeg")
 
-    # ARCHIVO HTML
-
     idx = folder / "index.html"
 
     if not idx.exists():
-
         print(f"No existe index.html en {folder}")
         return
 
     doc = idx.read_text(encoding="utf-8")
 
-    doc = title_tag(doc, title)
-
-    # ACTUALIZAR DESCRIPCIÓN GENERAL
-
-    doc = meta(
-        doc,
-        "name",
-        "description",
-        desc
-    )
-
-    # METADATOS PARA WHATSAPP, FACEBOOK Y OTRAS REDES
+    doc = title_tag(doc, name)
+    doc = meta(doc, "name", "description", desc)
 
     tags = {
-
         "og:type": ("property", "website"),
-
-        "og:site_name": (
-            "property",
-            data.get("marca", "IdentikitDigital")
-        ),
-
-        "og:title": ("property", title),
-
+        "og:title": ("property", name),
         "og:description": ("property", desc),
-
         "og:url": ("property", page),
-
         "og:image": ("property", image),
-
         "og:image:secure_url": ("property", image),
-
         "og:image:type": ("property", image_type),
-
-        "og:image:width": (
-            "property",
-            str(image_width)
-        ),
-
-        "og:image:height": (
-            "property",
-            str(image_height)
-        ),
-
-        "og:image:alt": (
-            "property",
-            data.get("nombre", "Tarjeta digital")
-        ),
-
-        "twitter:card": (
-            "name",
-            "summary"
-        ),
-
-        "twitter:title": ("name", title),
-
+        "og:image:width": ("property", str(image_width)),
+        "og:image:height": ("property", str(image_height)),
+        "og:image:alt": ("property", name),
+        "twitter:card": ("name", "summary"),
+        "twitter:title": ("name", name),
         "twitter:description": ("name", desc),
-
         "twitter:image": ("name", image)
     }
 
     for key, (attr, val) in tags.items():
+        doc = meta(doc, attr, key, val)
 
-        doc = meta(
-            doc,
-            attr,
-            key,
-            val
-        )
-
-    # GUARDAR CAMBIOS
-
-    idx.write_text(
-        doc,
-        encoding="utf-8"
+    # Quitar el nombre de marca del metadato social para que no aparezca
+    # junto al nombre personal en aplicaciones que lo muestran.
+    site_name_pattern = re.compile(
+        r'<meta\b(?=[^>]*\bproperty\s*=\s*["\']og:site_name["\'])[^>]*>\s*',
+        re.I
     )
+    doc = site_name_pattern.sub("", doc)
+
+    idx.write_text(doc, encoding="utf-8")
 
     print(f"Actualizada: {rel}")
+    print(f"Título de vista previa: {name}")
     print(f"Imagen social: {image}")
     print(f"Dimensiones: {image_width} x {image_height}")
 
@@ -504,15 +385,12 @@ def process(folder):
 def main():
 
     for p in sorted(ROOT.rglob("datos.json")):
-
         if not any(
             part in EXCLUDED
             for part in p.relative_to(ROOT).parts
         ):
-
             process(p.parent)
 
 
 if __name__ == "__main__":
-
     main()
