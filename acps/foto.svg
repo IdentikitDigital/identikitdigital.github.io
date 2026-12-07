@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142B4A"/><stop offset="1" stop-color="#1C6A54"/></linearGradient></defs>
-<rect width="600" height="600" fill="url(#g)"/>
-<circle cx="300" cy="225" r="105" fill="#ffffff" opacity=".88"/>
-<path d="M105 570c12-125 88-195 195-195s183 70 195 195" fill="#ffffff" opacity=".88"/>
-<text x="300" y="540" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#142B4A" font-weight="bold">FOTO DEL CLIENTE</text>
-</svg>
