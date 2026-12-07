@@ -1,33 +1,25 @@
-
 {
   "codigo": "CODIGO",
   "tipo": "profesional",
   "tema": "ejecutivo",
   "marca": "IdentikitDigital",
-
-  "nombre": "",
-  "cargo": "",
-  "descripcion": "",
+  "nombre": "Nombre y apellidos",
+  "cargo": "Cargo o profesión",
+  "descripcion": "Descripción profesional breve",
   "ubicacion": "",
   "sitio_web": "",
-
-  "foto": "foto.svg",
+  "foto": "foto.jpg",
   "logo": "",
-
   "lema": "Identidad · Conexión · Confianza",
-
   "contacto": {
     "whatsapp": "",
     "telefono": "",
     "correo": ""
   },
-
   "redes": [],
-
   "servicios": [],
-
   "seo": {
-    "titulo": "",
-    "descripcion": ""
+    "titulo": "Nombre y apellidos",
+    "descripcion": "Cargo o profesión. Descripción profesional breve."
   }
 }
